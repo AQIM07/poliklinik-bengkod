@@ -23,8 +23,7 @@
                 <!-- ROLE ADMIN -->
                 @if (request()->is('admin*'))
                     <li class="nav-item">
-                        <a href="{{ route('admin.dashboard') }}"
-                            class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
+                        <a href="{{ route('admin.dashboard') }}" class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
                             <i class="nav-icon fas fa-tachometer-alt"></i>
                             <p>
                                 Dashboard Admin
@@ -32,8 +31,7 @@
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a href="{{ route('dokter.index') }}"
-                            class="nav-link {{ request()->routeIs('dokter.*') ? 'active' : '' }}">
+                        <a href="{{ route('dokter.index') }}" class="nav-link {{ request()->routeIs('dokter.*') ? 'active' : '' }}">
                             <i class="nav-icon fas fa-tachometer-alt"></i>
                             <p>
                                 Manajemen Dokter
@@ -41,17 +39,7 @@
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a href="{{ route('polis.index') }}"
-                            class="nav-link {{ request()->routeIs('polis.*') ? 'active' : '' }}">
-                            <i class="nav-icon fas fa-tachometer-alt"></i>
-                            <p>
-                                Manajemen Polis
-                            </p>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="{{ route('pasien.index') }}"
-                            class="nav-link {{ request()->routeIs('pasien.*') ? 'active' : '' }}">
+                        <a href="{{ route('pasien.index') }}" class="nav-link {{ request()->routeIs('pasien.*') ? 'active' : '' }}">
                             <i class="nav-icon fas fa-tachometer-alt"></i>
                             <p>
                                 Manajemen Pasien
@@ -59,11 +47,18 @@
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a href="{{ route('obat.index') }}"
-                            class="nav-link {{ request()->routeIs('obat.*') ? 'active' : '' }}">
+                        <a href="{{ route('obat.index') }}" class="nav-link {{ request()->routeIs('obat.*') ? 'active' : '' }}">
                             <i class="nav-icon fas fa-tachometer-alt"></i>
                             <p>
                                 Manajemen obat
+                            </p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('polis.index') }}" class="nav-link {{ request()->routeIs('polis.*') ? 'active' : '' }}">
+                            <i class="nav-icon fas fa-tachometer-alt"></i>
+                            <p>
+                                Manajemen Poli
                             </p>
                         </a>
                     </li>
@@ -72,11 +67,19 @@
                 <!-- ROLE PASIEN -->
                 @if (request()->is('pasien*'))
                     <li class="nav-item">
-                        <a href="{{ route('pasien.dashboard') }}"
-                            class="nav-link {{ request()->routeIs('pasien.dashboard') ? 'active' : '' }}">
+                        <a href="{{ route('pasien.dashboard') }}" class="nav-link {{ request()->routeIs('pasien.dashboard') ? 'active' : '' }}">
                             <i class="nav-icon fas fa-columns"></i>
                             <p>
                                 Dashboard Pasien
+                            </p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('pasien.daftar.index') }}"
+                            class="nav-link {{ request()->routeIs('pasien.daftar.*') ? 'active' : '' }}">
+                            <i class="nav-icon fas fa-hospital"></i>
+                            <p>
+                                Poli
                             </p>
                         </a>
                     </li>
@@ -85,11 +88,18 @@
                 <!-- ROLE DOKTER -->
                 @if (request()->is('dokter*'))
                     <li class="nav-item">
-                        <a href="{{ route('dokter.dashboard') }}"
-                            class="nav-link {{ request()->routeIs('dokter.dashboard') ? 'active' : '' }}">
+                        <a href="{{ route('dokter.dashboard') }}" class="nav-link {{ request()->routeIs('dokter.dashboard') ? 'active' : '' }}">
                             <i class="nav-icon fas fa-columns"></i>
                             <p>
                                 Dashboard Dokter
+                            </p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('jadwal-periksa.index') }}" class="nav-link {{ request()->routeIs('jadwal-periksa.*') ? 'active' : '' }}">
+                            <i class="nav-icon fas fa-columns"></i>
+                            <p>
+                                Jadwal Periksa
                             </p>
                         </a>
                     </li>

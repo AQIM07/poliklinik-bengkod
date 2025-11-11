@@ -49,8 +49,6 @@
                                         <a href="{{ route('dokter.edit', $dokter->id) }}" class="btn btn-sm btn-warning">
                                             <i class="fas fa-edit"></i> Edit
                                         </a>
-                                        {{-- Karena Anda masih menggunakan fungsi confirm() di sini, saya biarkan, 
-                                            tapi idealnya diganti dengan modal kustom. --}}
                                         <form action="{{ route('dokter.destroy', $dokter->id) }}" method="POST" style="display: inline-block;">
                                             @csrf
                                             @method('DELETE')

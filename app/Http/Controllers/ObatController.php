@@ -7,19 +7,16 @@ use Illuminate\Http\Request;
 
 class ObatController extends Controller
 {
-    public function index()
-    {
+    public function index(){
         $obats = Obat::all();
         return view('admin.obat.index', compact('obats'));
     }
 
-    public function create()
-    {
+    public function create(){
         return view('admin.obat.create');
     }
 
-    public function store(Request $request)
-    {
+    public function store(Request $request){
         $request->validate([
             'nama_obat' => 'required|string',
             'kemasan' => 'required|string',
@@ -33,20 +30,18 @@ class ObatController extends Controller
         ]);
 
         return redirect()->route('obat.index')
-            ->with('message', 'Data Obat Berhasil dibuat')
-            ->with('type', 'success');
+            ->with('message','Data Obat Berhasil dibuat')
+            ->with('type','success');
     }
 
-    public function edit(string $id)
-    {
+    public function edit(string $id){
         $obat = Obat::findOrFail($id);
         return view('admin.obat.edit')->with([
-            'obat' => $obat
+            'obat'=> $obat
         ]);
     }
 
-    public function update(Request $request, string $id)
-    {
+    public function update(Request $request, string $id){
         $request->validate([
             'nama_obat' => 'required|string',
             'kemasan' => 'nullable|string',
@@ -61,17 +56,16 @@ class ObatController extends Controller
         ]);
 
         return redirect()->route('obat.index')
-            ->with('message', 'Data Obat berhasil di edit')
+            ->with('message','Data Obat berhasil di edit')
             ->with('type', 'success');
     }
 
-    public function destroy(string $id)
-    {
+    public function destroy(string $id){
         $obat = Obat::findOrFail($id);
         $obat->delete();
 
         return redirect()->route('obat.index')
-            ->with('message', 'Data Obat berhasil di Hapus')
-            ->with('type', 'success');
+            ->with('message','Data Obat berhasil di Hapus')
+            ->with('type','success');
     }
 }
