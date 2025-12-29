@@ -6,8 +6,13 @@ use App\Http\Controllers\DokterController;
 use App\Http\Controllers\PasienController;
 use App\Http\Controllers\ObatController;
 use App\Http\Controllers\Dokter\JadwalPeriksaController;
+use App\Http\Controllers\Dokter\PeriksaPasienController;
+use App\Http\Controllers\Dokter\RiwayatPasienController;
 use App\Http\Controllers\Pasien\PoliController as PasienPoliController;
 use Illuminate\Support\Facades\Route;
+use App\Models\Obat;
+use App\Models\Poli;
+use App\Models\DaftarPoli;
 
 Route::get('/', function () {
     return view('welcome');
@@ -21,7 +26,16 @@ Route::post('/logout', [AuthController::class, 'logout']);
 
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
     Route::get('/dashboard', function () {
-        return view('admin.dashboard');
+        $totalObat = Obat::count();
+        $totalStokMenipis = Obat::where('stok', '<', 10)->count();
+        
+        $totalPoli = Poli::count();
+
+        return view('admin.dashboard', compact(
+            'totalObat', 
+            'totalStokMenipis', 
+            'totalPoli'
+        ));
     })->name('admin.dashboard');
     Route::resource('polis', PoliController::class);
     Route::resource('dokter', DokterController::class);
@@ -29,11 +43,26 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
     Route::resource('obat', ObatController::class);
 });
 
-Route::middleware(['auth', 'role:dokter'])->prefix('dokter')->group(function () {
-    Route::get('/dashboard', function () {
-        return view('dokter.dashboard');
+Route::middleware(['auth', 'role:dokter'])->prefix('dokter')->group(function(){
+    Route::get('/dashboard', function(){
+        $dokterId = Illuminate\Support\Facades\Auth::id();
+
+        $pasienBelumDiperiksa = DaftarPoli::whereHas('jadwalPeriksa', function($q) use ($dokterId) {
+            $q->where('id_dokter', $dokterId);
+        })->doesntHave('periksas')->count();
+
+        $pasienSudahDiperiksa = DaftarPoli::whereHas('jadwalPeriksa', function($q) use ($dokterId) {
+            $q->where('id_dokter', $dokterId);
+        })->has('periksas')->count();
+
+        return view('dokter.dashboard', compact('pasienBelumDiperiksa', 'pasienSudahDiperiksa'));
     })->name('dokter.dashboard');
     Route::resource('jadwal-periksa', JadwalPeriksaController::class);
+    Route::get('/periksa-pasien', [PeriksaPasienController::class, 'index'])->name('periksa-pasien.index');
+    Route::post('/periksa-pasien', [PeriksaPasienController::class, 'store'])->name('periksa-pasien.store');
+    Route::get('/periksa-pasien/{id}', [PeriksaPasienController::class, 'create'])->name('periksa-pasien.create');
+    Route::get('/riwayat-pasien', [RiwayatPasienController::class, 'index'])->name('riwayat-pasien.index');
+    Route::get('/riwayat-pasien/{id}', [RiwayatPasienController::class, 'show'])->name('riwayat-pasien.show');
 });
 
 Route::middleware(['auth', 'role:pasien'])->prefix('pasien')->group(function () {

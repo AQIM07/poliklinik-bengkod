@@ -27,7 +27,7 @@
                             <tr>
                                 <th>Nama Poli</th>
                                 <th>Keterangan</th>
-                                <th>Aksi</th>
+                                <th style="width: 150px;">Aksi</th>
                             </tr>
                         </thead>
                         <tbody>
